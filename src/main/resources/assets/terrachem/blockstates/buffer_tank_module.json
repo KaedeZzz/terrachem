@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "terrachem:block/buffer_tank_module"
+    }
+  }
+}

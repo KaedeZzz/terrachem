@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IBI",
+    "BMB",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "M": {
+      "item": "terrachem:machine_frame"
+    }
+  },
+  "result": {
+    "id": "terrachem:reaction_chamber",
+    "count": 2
+  }
+}

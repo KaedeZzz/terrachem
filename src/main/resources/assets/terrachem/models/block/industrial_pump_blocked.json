@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "terrachem:block/industrial_pump_front_blocked",
+    "side": "terrachem:block/industrial_pump_side",
+    "top": "terrachem:block/industrial_pump_top",
+    "bottom": "terrachem:block/industrial_pump_bottom"
+  }
+}

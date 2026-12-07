@@ -1,0 +1,32 @@
+{
+  "type": "terrachem:chemical_processing",
+  "machine": "fermentation",
+  "item_input": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:beetroot"
+    }
+  ],
+  "item_input_count": 2,
+  "fluid_input": {
+    "id": "minecraft:water",
+    "amount": 250
+  },
+  "primary_output": {
+    "id": "terrachem:nutrient_pack",
+    "count": 1
+  },
+  "fluid_output": {
+    "id": "terrachem:nutrient_solution",
+    "amount": 250
+  },
+  "process_ticks": 80
+}

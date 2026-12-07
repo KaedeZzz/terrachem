@@ -1,0 +1,17 @@
+{
+  "type": "terrachem:chemical_processing",
+  "machine": "fermentation",
+  "item_input": {
+    "item": "minecraft:sugar_cane"
+  },
+  "item_input_count": 2,
+  "fluid_input": {
+    "id": "minecraft:water",
+    "amount": 250
+  },
+  "fluid_output": {
+    "id": "terrachem:bio_ethanol",
+    "amount": 250
+  },
+  "process_ticks": 80
+}

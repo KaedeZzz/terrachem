@@ -1,5 +1,7 @@
 package com.terrachem.mod.blockentity;
 
+import com.terrachem.mod.block.MachineStatus;
+import com.terrachem.mod.block.OutpostTerminalBlock;
 import com.terrachem.mod.data.TerraChemSavedData;
 import com.terrachem.mod.registry.ModBlockEntities;
 import com.terrachem.mod.registry.ModFluids;
@@ -133,6 +135,11 @@ public class OutpostTerminalBlockEntity extends BlockEntity {
             int nutPct = (drained.getAmount() * 100) / nutDemand;
 
             data.recordOutpostCycle(fuelPct, nutPct);
+            int avg = (fuelPct + nutPct) / 2;
+            MachineStatus status = avg >= 80 ? MachineStatus.RUNNING : (avg >= 40 ? MachineStatus.IDLE : MachineStatus.BLOCKED);
+            if (state.hasProperty(OutpostTerminalBlock.STATUS) && state.getValue(OutpostTerminalBlock.STATUS) != status) {
+                level.setBlock(pos, state.setValue(OutpostTerminalBlock.STATUS, status), net.minecraft.world.level.block.Block.UPDATE_ALL);
+            }
             be.setChanged();
         }
 

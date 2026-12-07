@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "terrachem:block/outpost_terminal_front_running",
+    "side": "terrachem:block/outpost_terminal_side",
+    "top": "terrachem:block/outpost_terminal_top",
+    "bottom": "terrachem:block/outpost_terminal_bottom"
+  }
+}

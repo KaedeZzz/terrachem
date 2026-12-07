@@ -1,5 +1,9 @@
 package com.terrachem.mod.blockentity;
 
+import com.terrachem.mod.block.IndustrialPumpBlock;
+import com.terrachem.mod.block.MachineStatus;
+import com.terrachem.mod.multiblock.MultiblockReport;
+import com.terrachem.mod.multiblock.MultiblockTopologyScanner;
 import com.terrachem.mod.registry.ModBlockEntities;
 import com.terrachem.mod.registry.ModFluids;
 import net.minecraft.core.BlockPos;
@@ -10,6 +14,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
@@ -20,37 +25,34 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Set;
+
 /**
- * Biome-aware Industrial Pump:
- * - Requires a water source block directly below or horizontally adjacent.
- * - In Ocean or Beach biomes, extracts Brine (含盐卤水); elsewhere extracts Fresh Water.
- * - Auto-pushes extracted fluid to adjacent IFluidHandler blocks (e.g. Fermenter, tanks).
+ * Physical-topology Industrial Pump Station:
+ * - Motor controller must stay DRY above water.
+ * - Connects downward (directly or via vertical Industrial Pipes) to submerged Intake Grates.
+ * - Each submerged Intake Grate adds +250 mB/s (up to 1000 mB/s); Ocean/Beach -> Brine, elsewhere -> Fresh Water.
  */
 public class IndustrialPumpBlockEntity extends BlockEntity {
     public static final int TANK_CAPACITY = 8000;
     private static final int PUMP_INTERVAL_TICKS = 20;
-    private static final int PUMP_AMOUNT_MB = 250;
 
     private final FluidTank tank = new FluidTank(TANK_CAPACITY) {
         @Override
-        protected void onContentsChanged() {
-            setChanged();
-        }
+        protected void onContentsChanged() { setChanged(); }
     };
 
     private int tickCounter = 0;
+    private MachineStatus currentStatus = MachineStatus.IDLE;
+    private MultiblockReport lastReport = MultiblockReport.invalid("正在扫描水下滤网...", Set.of());
 
     public IndustrialPumpBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.INDUSTRIAL_PUMP.get(), pos, state);
     }
 
-    public IFluidHandler getFluidHandler(@Nullable Direction side) {
-        return tank;
-    }
-
-    public FluidTank getTank() {
-        return tank;
-    }
+    public IFluidHandler getFluidHandler(@Nullable Direction side) { return tank; }
+    public FluidTank getTank() { return tank; }
+    public MultiblockReport getLastReport() { return lastReport; }
 
     public boolean isBrineBiome() {
         if (level == null) return false;
@@ -58,30 +60,32 @@ public class IndustrialPumpBlockEntity extends BlockEntity {
         return biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_BEACH);
     }
 
-    public boolean hasWaterSource() {
-        if (level == null) return false;
-        if (level.getFluidState(worldPosition.below()).isSourceOfType(Fluids.WATER)) {
-            return true;
-        }
-        for (Direction dir : Direction.Plane.HORIZONTAL) {
-            if (level.getFluidState(worldPosition.relative(dir)).isSourceOfType(Fluids.WATER)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public static void serverTick(Level level, BlockPos pos, BlockState state, IndustrialPumpBlockEntity be) {
         be.tickCounter++;
-        if (be.tickCounter % PUMP_INTERVAL_TICKS == 0) {
-            if (be.hasWaterSource()) {
+        if (be.tickCounter == 1 || be.tickCounter % 20 == 0) {
+            be.lastReport = MultiblockTopologyScanner.scanPumpStation(level, pos);
+        }
+
+        MachineStatus nextStatus;
+        if (!be.lastReport.valid()) {
+            nextStatus = MachineStatus.BLOCKED;
+        } else {
+            if (be.tickCounter % PUMP_INTERVAL_TICKS == 0) {
+                int grates = Math.max(1, be.lastReport.primaryModuleCount());
                 Fluid targetFluid = be.isBrineBiome() ? ModFluids.BRINE_SOURCE.get() : Fluids.WATER;
-                FluidStack toFill = new FluidStack(targetFluid, PUMP_AMOUNT_MB);
-                be.tank.fill(toFill, IFluidHandler.FluidAction.EXECUTE);
+                be.tank.fill(new FluidStack(targetFluid, grates * 250), IFluidHandler.FluidAction.EXECUTE);
+            }
+            nextStatus = be.tank.getSpace() < 250 ? MachineStatus.IDLE : MachineStatus.RUNNING;
+        }
+
+        if (nextStatus != be.currentStatus) {
+            be.currentStatus = nextStatus;
+            if (state.hasProperty(IndustrialPumpBlock.STATUS) && state.getValue(IndustrialPumpBlock.STATUS) != nextStatus) {
+                level.setBlock(pos, state.setValue(IndustrialPumpBlock.STATUS, nextStatus), Block.UPDATE_ALL);
             }
         }
 
-        // Auto-push fluids to adjacent compatible fluid handlers every 10 ticks
+        // Push fluid outward (horizontal & UP; never back down the intake pipe!)
         if (be.tickCounter % 10 == 0 && !be.tank.isEmpty()) {
             for (Direction dir : Direction.values()) {
                 if (dir == Direction.DOWN) continue;
@@ -110,8 +114,6 @@ public class IndustrialPumpBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (tag.contains("Tank")) {
-            tank.readFromNBT(registries, tag.getCompound("Tank"));
-        }
+        if (tag.contains("Tank")) tank.readFromNBT(registries, tag.getCompound("Tank"));
     }
 }

@@ -1,18 +1,48 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "terrachem:block/fermenter"
+    "facing=north,status=running": {
+      "model": "terrachem:block/fermenter_running"
     },
-    "facing=east": {
-      "model": "terrachem:block/fermenter",
+    "facing=east,status=running": {
+      "model": "terrachem:block/fermenter_running",
       "y": 90
     },
-    "facing=south": {
-      "model": "terrachem:block/fermenter",
+    "facing=south,status=running": {
+      "model": "terrachem:block/fermenter_running",
       "y": 180
     },
-    "facing=west": {
-      "model": "terrachem:block/fermenter",
+    "facing=west,status=running": {
+      "model": "terrachem:block/fermenter_running",
+      "y": 270
+    },
+    "facing=north,status=idle": {
+      "model": "terrachem:block/fermenter_idle"
+    },
+    "facing=east,status=idle": {
+      "model": "terrachem:block/fermenter_idle",
+      "y": 90
+    },
+    "facing=south,status=idle": {
+      "model": "terrachem:block/fermenter_idle",
+      "y": 180
+    },
+    "facing=west,status=idle": {
+      "model": "terrachem:block/fermenter_idle",
+      "y": 270
+    },
+    "facing=north,status=blocked": {
+      "model": "terrachem:block/fermenter_blocked"
+    },
+    "facing=east,status=blocked": {
+      "model": "terrachem:block/fermenter_blocked",
+      "y": 90
+    },
+    "facing=south,status=blocked": {
+      "model": "terrachem:block/fermenter_blocked",
+      "y": 180
+    },
+    "facing=west,status=blocked": {
+      "model": "terrachem:block/fermenter_blocked",
       "y": 270
     }
   }

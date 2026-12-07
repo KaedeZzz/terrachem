@@ -5,7 +5,6 @@ import com.terrachem.mod.blockentity.FermenterBlockEntity;
 import com.terrachem.mod.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -25,23 +24,26 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import org.jetbrains.annotations.Nullable;
 
 public class FermenterBlock extends BaseEntityBlock {
     public static final MapCodec<FermenterBlock> CODEC = simpleCodec(FermenterBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<MachineStatus> STATUS = EnumProperty.create("status", MachineStatus.class);
 
     public FermenterBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+        this.registerDefaultState(this.stateDefinition.any()
+                .setValue(FACING, Direction.NORTH)
+                .setValue(STATUS, MachineStatus.IDLE));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, STATUS);
     }
 
     @Nullable
@@ -94,34 +96,16 @@ public class FermenterBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof FermenterBlockEntity fermenter) {
-            if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection())) {
-                return ItemInteractionResult.SUCCESS;
-            }
-            if (FermenterBlockEntity.isValidCrop(stack)) {
-                ItemStack remaining = fermenter.getInventory().insertItem(FermenterBlockEntity.SLOT_CROP_IN, stack.copy(), false);
-                if (remaining.getCount() != stack.getCount()) {
-                    player.setItemInHand(hand, remaining);
-                    return ItemInteractionResult.SUCCESS;
-                }
-            }
+        if (!level.isClientSide && FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection())) {
+            return ItemInteractionResult.SUCCESS;
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof FermenterBlockEntity fermenter) {
-            ItemStack out = fermenter.getInventory().extractItem(FermenterBlockEntity.SLOT_PACK_OUT, 64, false);
-            if (!out.isEmpty() && !player.addItem(out)) {
-                player.drop(out, false);
-            }
-            FluidStack outFluid = fermenter.getOutputTank().getFluid();
-            String outName = outFluid.isEmpty() ? "Empty" : outFluid.getHoverName().getString() + " " + outFluid.getAmount() + " mB";
-            player.displayClientMessage(Component.literal(
-                    "[Fermenter] Water: " + fermenter.getWaterTank().getFluidAmount() + " mB | Out: " + outName
-                            + " | Progress: " + ((fermenter.getProgress() * 100) / FermenterBlockEntity.PROCESS_TICKS) + "%"
-            ), true);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof FermenterBlockEntity ferm) {
+            player.openMenu(ferm, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

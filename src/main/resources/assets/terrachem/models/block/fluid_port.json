@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "terrachem:block/fluid_port",
+    "end": "terrachem:block/fluid_port_top"
+  }
+}

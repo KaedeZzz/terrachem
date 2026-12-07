@@ -1,0 +1,17 @@
+{
+  "type": "terrachem:chemical_processing",
+  "machine": "fractionation",
+  "fluid_input": {
+    "id": "terrachem:crude_tar",
+    "amount": 500
+  },
+  "primary_output": {
+    "id": "terrachem:synthetic_fuel",
+    "count": 1
+  },
+  "secondary_output": {
+    "id": "terrachem:heavy_bitumen",
+    "count": 1
+  },
+  "process_ticks": 100
+}

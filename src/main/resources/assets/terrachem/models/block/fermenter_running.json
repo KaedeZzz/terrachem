@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "terrachem:block/fermenter_front_running",
+    "side": "terrachem:block/fermenter_side",
+    "top": "terrachem:block/fermenter_top",
+    "bottom": "terrachem:block/fermenter_bottom"
+  }
+}

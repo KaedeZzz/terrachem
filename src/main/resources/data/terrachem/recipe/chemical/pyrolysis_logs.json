@@ -1,0 +1,17 @@
+{
+  "type": "terrachem:chemical_processing",
+  "machine": "pyrolysis",
+  "item_input": {
+    "tag": "minecraft:logs_that_burn"
+  },
+  "item_input_count": 1,
+  "primary_output": {
+    "id": "minecraft:charcoal",
+    "count": 1
+  },
+  "fluid_output": {
+    "id": "terrachem:crude_tar",
+    "amount": 150
+  },
+  "process_ticks": 100
+}

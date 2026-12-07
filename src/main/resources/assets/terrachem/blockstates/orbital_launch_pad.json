@@ -1,18 +1,48 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "terrachem:block/orbital_launch_pad"
+    "facing=north,status=running": {
+      "model": "terrachem:block/orbital_launch_pad_running"
     },
-    "facing=east": {
-      "model": "terrachem:block/orbital_launch_pad",
+    "facing=east,status=running": {
+      "model": "terrachem:block/orbital_launch_pad_running",
       "y": 90
     },
-    "facing=south": {
-      "model": "terrachem:block/orbital_launch_pad",
+    "facing=south,status=running": {
+      "model": "terrachem:block/orbital_launch_pad_running",
       "y": 180
     },
-    "facing=west": {
-      "model": "terrachem:block/orbital_launch_pad",
+    "facing=west,status=running": {
+      "model": "terrachem:block/orbital_launch_pad_running",
+      "y": 270
+    },
+    "facing=north,status=idle": {
+      "model": "terrachem:block/orbital_launch_pad_idle"
+    },
+    "facing=east,status=idle": {
+      "model": "terrachem:block/orbital_launch_pad_idle",
+      "y": 90
+    },
+    "facing=south,status=idle": {
+      "model": "terrachem:block/orbital_launch_pad_idle",
+      "y": 180
+    },
+    "facing=west,status=idle": {
+      "model": "terrachem:block/orbital_launch_pad_idle",
+      "y": 270
+    },
+    "facing=north,status=blocked": {
+      "model": "terrachem:block/orbital_launch_pad_blocked"
+    },
+    "facing=east,status=blocked": {
+      "model": "terrachem:block/orbital_launch_pad_blocked",
+      "y": 90
+    },
+    "facing=south,status=blocked": {
+      "model": "terrachem:block/orbital_launch_pad_blocked",
+      "y": 180
+    },
+    "facing=west,status=blocked": {
+      "model": "terrachem:block/orbital_launch_pad_blocked",
       "y": 270
     }
   }

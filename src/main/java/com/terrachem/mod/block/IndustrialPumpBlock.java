@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
@@ -33,15 +34,18 @@ import org.jetbrains.annotations.Nullable;
 public class IndustrialPumpBlock extends BaseEntityBlock {
     public static final MapCodec<IndustrialPumpBlock> CODEC = simpleCodec(IndustrialPumpBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<MachineStatus> STATUS = EnumProperty.create("status", MachineStatus.class);
 
     public IndustrialPumpBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+        this.registerDefaultState(this.stateDefinition.any()
+                .setValue(FACING, Direction.NORTH)
+                .setValue(STATUS, MachineStatus.IDLE));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, STATUS);
     }
 
     @Nullable
@@ -86,10 +90,8 @@ public class IndustrialPumpBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (!level.isClientSide) {
-            if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection())) {
-                return ItemInteractionResult.SUCCESS;
-            }
+        if (!level.isClientSide && FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection())) {
+            return ItemInteractionResult.SUCCESS;
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -97,14 +99,10 @@ public class IndustrialPumpBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof IndustrialPumpBlockEntity pump) {
-            String mode = pump.isBrineBiome()
-                    ? Component.translatable("message.terrachem.pump_mode_brine").getString()
-                    : Component.translatable("message.terrachem.pump_mode_water").getString();
-            String source = pump.hasWaterSource() ? "OK" : "NO WATER";
             FluidStack fluid = pump.getTank().getFluid();
-            String fluidName = fluid.isEmpty() ? "Empty" : fluid.getHoverName().getString();
+            String fluidName = fluid.isEmpty() ? "空" : fluid.getHoverName().getString();
             player.displayClientMessage(Component.literal(
-                    "[Pump] " + mode + " | Source: " + source + " | Tank: " + fluidName + " " + fluid.getAmount() + "/" + IndustrialPumpBlockEntity.TANK_CAPACITY + " mB"
+                    "[泵站] " + pump.getLastReport().diagnostic() + " | 缓存: " + fluidName + " " + fluid.getAmount() + "/" + IndustrialPumpBlockEntity.TANK_CAPACITY + " mB"
             ), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

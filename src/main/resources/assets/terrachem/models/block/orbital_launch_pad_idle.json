@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "terrachem:block/orbital_launch_pad_front_idle",
+    "side": "terrachem:block/orbital_launch_pad_side",
+    "top": "terrachem:block/orbital_launch_pad_top",
+    "bottom": "terrachem:block/orbital_launch_pad_bottom"
+  }
+}

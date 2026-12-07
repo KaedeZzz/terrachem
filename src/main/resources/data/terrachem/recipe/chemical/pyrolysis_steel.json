@@ -1,0 +1,17 @@
+{
+  "type": "terrachem:chemical_processing",
+  "machine": "pyrolysis",
+  "item_input": {
+    "item": "minecraft:iron_ingot"
+  },
+  "item_input_count": 1,
+  "fluid_input": {
+    "id": "terrachem:crude_tar",
+    "amount": 200
+  },
+  "primary_output": {
+    "id": "terrachem:industrial_steel_ingot",
+    "count": 1
+  },
+  "process_ticks": 120
+}

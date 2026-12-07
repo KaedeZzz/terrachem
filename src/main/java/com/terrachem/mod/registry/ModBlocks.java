@@ -8,6 +8,15 @@ import com.terrachem.mod.block.OrbitalLaunchPadBlock;
 import com.terrachem.mod.block.OutpostTerminalBlock;
 import com.terrachem.mod.block.PyrolysisReactorBlock;
 import com.terrachem.mod.block.TelexTerminalBlock;
+import com.terrachem.mod.logistics.BucketElevatorBlock;
+import com.terrachem.mod.logistics.ConveyorBeltBlock;
+import com.terrachem.mod.logistics.FluidValveBlock;
+import com.terrachem.mod.logistics.GravityChuteBlock;
+import com.terrachem.mod.logistics.IndustrialPipeBlock;
+import com.terrachem.mod.logistics.IndustrialTankBlock;
+import com.terrachem.mod.logistics.StorageSiloBlock;
+import com.terrachem.mod.multiblock.MultiblockPartBlock;
+import com.terrachem.mod.multiblock.MultiblockPortBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -34,7 +43,11 @@ public final class ModBlocks {
                 .requiresCorrectToolForDrops();
     }
 
-    // Core Supply-Demand Blocks
+    private static BlockBehaviour.Properties nonOpaqueMachineProps() {
+        return machineProps().noOcclusion();
+    }
+
+    // Core Supply-Demand Terminals
     public static final DeferredBlock<OutpostTerminalBlock> OUTPOST_TERMINAL = registerBlockWithItem(
             "outpost_terminal", () -> new OutpostTerminalBlock(machineProps()));
 
@@ -44,7 +57,7 @@ public final class ModBlocks {
     public static final DeferredBlock<TelexTerminalBlock> TELEX_TERMINAL = registerBlockWithItem(
             "telex_terminal", () -> new TelexTerminalBlock(machineProps()));
 
-    // MVP Chemical & Extraction Machines
+    // Modular Multiblock Controllers
     public static final DeferredBlock<IndustrialPumpBlock> INDUSTRIAL_PUMP = registerBlockWithItem(
             "industrial_pump", () -> new IndustrialPumpBlock(machineProps()));
 
@@ -56,6 +69,59 @@ public final class ModBlocks {
 
     public static final DeferredBlock<FermenterBlock> FERMENTER = registerBlockWithItem(
             "fermenter", () -> new FermenterBlock(machineProps()));
+
+    // Physical-Topology Multiblock Modules
+    public static final DeferredBlock<MultiblockPartBlock> REACTION_CHAMBER = registerBlockWithItem(
+            "reaction_chamber", () -> new MultiblockPartBlock(machineProps(), "tooltip.terrachem.reaction_chamber"));
+
+    public static final DeferredBlock<MultiblockPartBlock> HEATER_CHAMBER = registerBlockWithItem(
+            "heater_chamber", () -> new MultiblockPartBlock(machineProps(), "tooltip.terrachem.heater_chamber"));
+
+    public static final DeferredBlock<MultiblockPartBlock> EXHAUST_FLUE = registerBlockWithItem(
+            "exhaust_flue", () -> new MultiblockPartBlock(nonOpaqueMachineProps(), "tooltip.terrachem.exhaust_flue"));
+
+    public static final DeferredBlock<MultiblockPartBlock> COLUMN_SECTION = registerBlockWithItem(
+            "column_section", () -> new MultiblockPartBlock(machineProps(), "tooltip.terrachem.column_section"));
+
+    public static final DeferredBlock<MultiblockPartBlock> CONDENSER_FIN = registerBlockWithItem(
+            "condenser_fin", () -> new MultiblockPartBlock(nonOpaqueMachineProps(), "tooltip.terrachem.condenser_fin"));
+
+    public static final DeferredBlock<MultiblockPartBlock> FERMENTER_VAT = registerBlockWithItem(
+            "fermenter_vat", () -> new MultiblockPartBlock(nonOpaqueMachineProps(), "tooltip.terrachem.fermenter_vat"));
+
+    public static final DeferredBlock<MultiblockPartBlock> INTAKE_GRATE = registerBlockWithItem(
+            "intake_grate", () -> new MultiblockPartBlock(nonOpaqueMachineProps(), "tooltip.terrachem.intake_grate"));
+
+    public static final DeferredBlock<MultiblockPartBlock> BUFFER_TANK_MODULE = registerBlockWithItem(
+            "buffer_tank_module", () -> new MultiblockPartBlock(machineProps(), "tooltip.terrachem.buffer_tank_module"));
+
+    public static final DeferredBlock<MultiblockPortBlock> ITEM_PORT = registerBlockWithItem(
+            "item_port", () -> new MultiblockPortBlock(machineProps()));
+
+    public static final DeferredBlock<MultiblockPortBlock> FLUID_PORT = registerBlockWithItem(
+            "fluid_port", () -> new MultiblockPortBlock(machineProps()));
+
+    // Tier 1 Natural-Metal Fluid & Solid Logistics
+    public static final DeferredBlock<IndustrialPipeBlock> INDUSTRIAL_PIPE = registerBlockWithItem(
+            "industrial_pipe", () -> new IndustrialPipeBlock(nonOpaqueMachineProps()));
+
+    public static final DeferredBlock<IndustrialTankBlock> INDUSTRIAL_TANK = registerBlockWithItem(
+            "industrial_tank", () -> new IndustrialTankBlock(nonOpaqueMachineProps()));
+
+    public static final DeferredBlock<FluidValveBlock> FLUID_VALVE = registerBlockWithItem(
+            "fluid_valve", () -> new FluidValveBlock(nonOpaqueMachineProps()));
+
+    public static final DeferredBlock<ConveyorBeltBlock> CONVEYOR_BELT = registerBlockWithItem(
+            "conveyor_belt", () -> new ConveyorBeltBlock(nonOpaqueMachineProps()));
+
+    public static final DeferredBlock<BucketElevatorBlock> BUCKET_ELEVATOR = registerBlockWithItem(
+            "bucket_elevator", () -> new BucketElevatorBlock(nonOpaqueMachineProps()));
+
+    public static final DeferredBlock<GravityChuteBlock> GRAVITY_CHUTE = registerBlockWithItem(
+            "gravity_chute", () -> new GravityChuteBlock(nonOpaqueMachineProps()));
+
+    public static final DeferredBlock<StorageSiloBlock> STORAGE_SILO = registerBlockWithItem(
+            "storage_silo", () -> new StorageSiloBlock(machineProps()));
 
     // Fluid Blocks
     public static final DeferredBlock<LiquidBlock> BRINE_BLOCK = BLOCKS.register("brine_block",

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "terrachem:block/industrial_tank",
+    "end": "terrachem:block/industrial_tank_top"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "terrachem:block/pyrolysis_reactor_front_blocked",
+    "side": "terrachem:block/pyrolysis_reactor_side",
+    "top": "terrachem:block/pyrolysis_reactor_top",
+    "bottom": "terrachem:block/pyrolysis_reactor_bottom"
+  }
+}

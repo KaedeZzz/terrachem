@@ -7,6 +7,23 @@
     "terrachem:industrial_pump",
     "terrachem:pyrolysis_reactor",
     "terrachem:fractionator",
-    "terrachem:fermenter"
+    "terrachem:fermenter",
+    "terrachem:reaction_chamber",
+    "terrachem:heater_chamber",
+    "terrachem:exhaust_flue",
+    "terrachem:column_section",
+    "terrachem:condenser_fin",
+    "terrachem:fermenter_vat",
+    "terrachem:intake_grate",
+    "terrachem:buffer_tank_module",
+    "terrachem:item_port",
+    "terrachem:fluid_port",
+    "terrachem:industrial_pipe",
+    "terrachem:industrial_tank",
+    "terrachem:fluid_valve",
+    "terrachem:conveyor_belt",
+    "terrachem:bucket_elevator",
+    "terrachem:gravity_chute",
+    "terrachem:storage_silo"
   ]
 }

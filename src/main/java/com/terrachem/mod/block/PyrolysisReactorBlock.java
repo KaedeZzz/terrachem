@@ -5,7 +5,6 @@ import com.terrachem.mod.blockentity.PyrolysisReactorBlockEntity;
 import com.terrachem.mod.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -25,6 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import org.jetbrains.annotations.Nullable;
@@ -32,15 +32,18 @@ import org.jetbrains.annotations.Nullable;
 public class PyrolysisReactorBlock extends BaseEntityBlock {
     public static final MapCodec<PyrolysisReactorBlock> CODEC = simpleCodec(PyrolysisReactorBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<MachineStatus> STATUS = EnumProperty.create("status", MachineStatus.class);
 
     public PyrolysisReactorBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
+        this.registerDefaultState(this.stateDefinition.any()
+                .setValue(FACING, Direction.NORTH)
+                .setValue(STATUS, MachineStatus.IDLE));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
+        builder.add(FACING, STATUS);
     }
 
     @Nullable
@@ -93,17 +96,8 @@ public class PyrolysisReactorBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof PyrolysisReactorBlockEntity reactor) {
-            if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection())) {
-                return ItemInteractionResult.SUCCESS;
-            }
-            if (PyrolysisReactorBlockEntity.isValidInput(stack)) {
-                ItemStack remaining = reactor.getInventory().insertItem(PyrolysisReactorBlockEntity.SLOT_INPUT, stack.copy(), false);
-                if (remaining.getCount() != stack.getCount()) {
-                    player.setItemInHand(hand, remaining);
-                    return ItemInteractionResult.SUCCESS;
-                }
-            }
+        if (!level.isClientSide && FluidUtil.interactWithFluidHandler(player, hand, level, pos, hitResult.getDirection())) {
+            return ItemInteractionResult.SUCCESS;
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
@@ -111,19 +105,7 @@ public class PyrolysisReactorBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof PyrolysisReactorBlockEntity reactor) {
-            ItemStack out = reactor.getInventory().extractItem(PyrolysisReactorBlockEntity.SLOT_OUTPUT, 64, false);
-            if (!out.isEmpty()) {
-                if (!player.addItem(out)) {
-                    player.drop(out, false);
-                }
-            }
-            ItemStack in = reactor.getInventory().getStackInSlot(PyrolysisReactorBlockEntity.SLOT_INPUT);
-            int pct = (reactor.getProgress() * 100) / PyrolysisReactorBlockEntity.PROCESS_TICKS;
-            String bonus = reactor.hasNetherBonus() ? " [Nether x2]" : "";
-            player.displayClientMessage(Component.literal(
-                    "[Pyrolysis" + bonus + "] In: " + (in.isEmpty() ? "Empty" : in.getCount() + "x " + in.getHoverName().getString())
-                            + " | Progress: " + pct + "% | Crude Tar: " + reactor.getTarTank().getFluidAmount() + "/" + PyrolysisReactorBlockEntity.TANK_CAPACITY + " mB"
-            ), true);
+            player.openMenu(reactor, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

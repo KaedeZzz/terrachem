@@ -1,5 +1,7 @@
 package com.terrachem.mod.blockentity;
 
+import com.terrachem.mod.block.MachineStatus;
+import com.terrachem.mod.block.OrbitalLaunchPadBlock;
 import com.terrachem.mod.data.TerraChemSavedData;
 import com.terrachem.mod.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -155,6 +157,11 @@ public class OrbitalLaunchPadBlockEntity extends BlockEntity {
                 hasCargo = true;
                 break;
             }
+        }
+
+        MachineStatus nextStatus = hasCargo ? MachineStatus.RUNNING : MachineStatus.IDLE;
+        if (state.hasProperty(OrbitalLaunchPadBlock.STATUS) && state.getValue(OrbitalLaunchPadBlock.STATUS) != nextStatus) {
+            level.setBlock(pos, state.setValue(OrbitalLaunchPadBlock.STATUS, nextStatus), net.minecraft.world.level.block.Block.UPDATE_ALL);
         }
 
         if (hasCargo) {

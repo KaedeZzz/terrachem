@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "terrachem:block/item_port",
+    "end": "terrachem:block/item_port_top"
+  }
+}
