@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "terrachem:block/telex_terminal"
+    },
+    "facing=east": {
+      "model": "terrachem:block/telex_terminal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "terrachem:block/telex_terminal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "terrachem:block/telex_terminal",
+      "y": 270
     }
   }
 }

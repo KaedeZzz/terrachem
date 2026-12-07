@@ -1,6 +1,9 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/orientable_with_bottom",
   "textures": {
-    "all": "terrachem:block/fractionator"
+    "front": "terrachem:block/fractionator_front",
+    "side": "terrachem:block/fractionator_side",
+    "top": "terrachem:block/fractionator_top",
+    "bottom": "terrachem:block/fractionator_bottom"
   }
 }

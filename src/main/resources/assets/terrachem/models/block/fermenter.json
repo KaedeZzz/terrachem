@@ -1,6 +1,9 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/orientable_with_bottom",
   "textures": {
-    "all": "terrachem:block/fermenter"
+    "front": "terrachem:block/fermenter_front",
+    "side": "terrachem:block/fermenter_side",
+    "top": "terrachem:block/fermenter_top",
+    "bottom": "terrachem:block/fermenter_bottom"
   }
 }

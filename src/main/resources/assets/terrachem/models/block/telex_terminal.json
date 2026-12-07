@@ -1,6 +1,9 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/orientable_with_bottom",
   "textures": {
-    "all": "terrachem:block/telex_terminal"
+    "front": "terrachem:block/telex_terminal_front",
+    "side": "terrachem:block/telex_terminal_side",
+    "top": "terrachem:block/telex_terminal_top",
+    "bottom": "terrachem:block/telex_terminal_bottom"
   }
 }

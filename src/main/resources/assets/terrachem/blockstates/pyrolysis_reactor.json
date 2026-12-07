@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "terrachem:block/pyrolysis_reactor"
+    },
+    "facing=east": {
+      "model": "terrachem:block/pyrolysis_reactor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "terrachem:block/pyrolysis_reactor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "terrachem:block/pyrolysis_reactor",
+      "y": 270
     }
   }
 }

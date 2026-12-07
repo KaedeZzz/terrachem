@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "terrachem:block/orbital_launch_pad"
+    },
+    "facing=east": {
+      "model": "terrachem:block/orbital_launch_pad",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "terrachem:block/orbital_launch_pad",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "terrachem:block/orbital_launch_pad",
+      "y": 270
     }
   }
 }
