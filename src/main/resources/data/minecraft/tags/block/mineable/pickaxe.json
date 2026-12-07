@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "terrachem:outpost_terminal",
+    "terrachem:orbital_launch_pad",
+    "terrachem:telex_terminal",
+    "terrachem:industrial_pump",
+    "terrachem:pyrolysis_reactor",
+    "terrachem:fractionator",
+    "terrachem:fermenter"
+  ]
+}
