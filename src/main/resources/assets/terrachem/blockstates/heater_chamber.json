@@ -1,7 +1,45 @@
 {
-  "variants": {
-    "": {
-      "model": "terrachem:block/heater_chamber"
+  "multipart": [
+    {
+      "apply": {
+        "model": "terrachem:block/heater_chamber_core"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_nw"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_ne"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_sw"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_se"
+      }
     }
-  }
+  ]
 }

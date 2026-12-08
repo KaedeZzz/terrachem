@@ -15,6 +15,7 @@ import com.terrachem.mod.logistics.GravityChuteBlock;
 import com.terrachem.mod.logistics.IndustrialPipeBlock;
 import com.terrachem.mod.logistics.IndustrialTankBlock;
 import com.terrachem.mod.logistics.StorageSiloBlock;
+import com.terrachem.mod.multiblock.ConnectedMultiblockBlock;
 import com.terrachem.mod.multiblock.MultiblockPartBlock;
 import com.terrachem.mod.multiblock.MultiblockPortBlock;
 import net.minecraft.world.item.BlockItem;
@@ -70,30 +71,30 @@ public final class ModBlocks {
     public static final DeferredBlock<FermenterBlock> FERMENTER = registerBlockWithItem(
             "fermenter", () -> new FermenterBlock(machineProps()));
 
-    // Physical-Topology Multiblock Modules
-    public static final DeferredBlock<MultiblockPartBlock> REACTION_CHAMBER = registerBlockWithItem(
-            "reaction_chamber", () -> new MultiblockPartBlock(machineProps(), "tooltip.terrachem.reaction_chamber"));
+    // Physical-Topology Multiblock Modules (Native Connected Textures + Transparent Glass!)
+    public static final DeferredBlock<ConnectedMultiblockBlock> REACTION_CHAMBER = registerBlockWithItem(
+            "reaction_chamber", () -> new ConnectedMultiblockBlock(machineProps(), "tooltip.terrachem.reaction_chamber", false));
 
-    public static final DeferredBlock<MultiblockPartBlock> HEATER_CHAMBER = registerBlockWithItem(
-            "heater_chamber", () -> new MultiblockPartBlock(machineProps(), "tooltip.terrachem.heater_chamber"));
+    public static final DeferredBlock<ConnectedMultiblockBlock> HEATER_CHAMBER = registerBlockWithItem(
+            "heater_chamber", () -> new ConnectedMultiblockBlock(machineProps(), "tooltip.terrachem.heater_chamber", false));
 
     public static final DeferredBlock<MultiblockPartBlock> EXHAUST_FLUE = registerBlockWithItem(
             "exhaust_flue", () -> new MultiblockPartBlock(nonOpaqueMachineProps(), "tooltip.terrachem.exhaust_flue"));
 
-    public static final DeferredBlock<MultiblockPartBlock> COLUMN_SECTION = registerBlockWithItem(
-            "column_section", () -> new MultiblockPartBlock(machineProps(), "tooltip.terrachem.column_section"));
+    public static final DeferredBlock<ConnectedMultiblockBlock> COLUMN_SECTION = registerBlockWithItem(
+            "column_section", () -> new ConnectedMultiblockBlock(nonOpaqueMachineProps(), "tooltip.terrachem.column_section", true));
 
     public static final DeferredBlock<MultiblockPartBlock> CONDENSER_FIN = registerBlockWithItem(
             "condenser_fin", () -> new MultiblockPartBlock(nonOpaqueMachineProps(), "tooltip.terrachem.condenser_fin"));
 
-    public static final DeferredBlock<MultiblockPartBlock> FERMENTER_VAT = registerBlockWithItem(
-            "fermenter_vat", () -> new MultiblockPartBlock(nonOpaqueMachineProps(), "tooltip.terrachem.fermenter_vat"));
+    public static final DeferredBlock<ConnectedMultiblockBlock> FERMENTER_VAT = registerBlockWithItem(
+            "fermenter_vat", () -> new ConnectedMultiblockBlock(nonOpaqueMachineProps().sound(SoundType.GLASS), "tooltip.terrachem.fermenter_vat", true));
 
     public static final DeferredBlock<MultiblockPartBlock> INTAKE_GRATE = registerBlockWithItem(
             "intake_grate", () -> new MultiblockPartBlock(nonOpaqueMachineProps(), "tooltip.terrachem.intake_grate"));
 
-    public static final DeferredBlock<MultiblockPartBlock> BUFFER_TANK_MODULE = registerBlockWithItem(
-            "buffer_tank_module", () -> new MultiblockPartBlock(machineProps(), "tooltip.terrachem.buffer_tank_module"));
+    public static final DeferredBlock<ConnectedMultiblockBlock> BUFFER_TANK_MODULE = registerBlockWithItem(
+            "buffer_tank_module", () -> new ConnectedMultiblockBlock(nonOpaqueMachineProps().sound(SoundType.GLASS), "tooltip.terrachem.buffer_tank_module", true));
 
     public static final DeferredBlock<MultiblockPortBlock> ITEM_PORT = registerBlockWithItem(
             "item_port", () -> new MultiblockPortBlock(machineProps()));

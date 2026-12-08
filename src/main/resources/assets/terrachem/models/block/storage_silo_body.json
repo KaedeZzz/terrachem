@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "terrachem:block/storage_silo_seamless",
+    "end": "terrachem:block/storage_silo_top"
+  }
+}

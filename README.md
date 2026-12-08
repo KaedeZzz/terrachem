@@ -44,6 +44,14 @@
 ![工业机器可视化 GUI 预览](docs/images/gui_machine_preview.png)
 ![轨道电传终端 CRT GUI 预览](docs/images/gui_telex_preview.png)
 
+### 5. 多方块连体透明化工厂 3D 示范渲染（原生相连材质 CTM + 半透明大玻璃）
+> 无需任何第三方 CTM 模组：发酵罐、精馏塔节、工业储罐、反应腔、加热室与金属料仓原生支持**六向相邻面自动剔除与无缝连接**，拼装后自动融合为一整面透明大玻璃或连体工业炉体。
+
+![连体卧式焦炉排](docs/images/multiblock_01_pyrolysis.png)
+![连体透明玻璃精馏高塔](docs/images/multiblock_02_fractionator.png)
+![连体大玻璃生物发酵罐](docs/images/multiblock_03_fermenter.png)
+![临海卤水抽水泵站](docs/images/multiblock_04_pump_station.png)
+
 ---
 
 ## 三、物理拓扑多方块搭建指南

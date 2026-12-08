@@ -1,7 +1,117 @@
 {
-  "variants": {
-    "": {
-      "model": "terrachem:block/fermenter_vat"
+  "multipart": [
+    {
+      "apply": {
+        "model": "terrachem:block/fermenter_vat_core"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_nw"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_ne"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_sw"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_se"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_un"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_us"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_uw"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_ue"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_dn"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_ds"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_dw"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/ctm_edge_de"
+      }
     }
-  }
+  ]
 }

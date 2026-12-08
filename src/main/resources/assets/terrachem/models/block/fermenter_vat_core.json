@@ -1,0 +1,88 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "glass": "terrachem:block/fermenter_vat_glass",
+    "tray": "terrachem:block/ctm_copper_tray",
+    "bio": "terrachem:block/ctm_bio_core",
+    "particle": "terrachem:block/fermenter_vat_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#glass",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#glass",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#glass",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#glass",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#glass",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        1.0,
+        1.5
+      ],
+      "to": [
+        14.5,
+        15.0,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bio",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#bio",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#bio",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#bio",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#bio",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bio",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

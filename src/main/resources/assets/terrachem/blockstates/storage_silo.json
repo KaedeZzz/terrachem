@@ -1,7 +1,25 @@
 {
-  "variants": {
-    "": {
-      "model": "terrachem:block/storage_silo"
+  "multipart": [
+    {
+      "apply": {
+        "model": "terrachem:block/storage_silo_body"
+      }
+    },
+    {
+      "when": {
+        "up": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/industrial_tank_cap_top"
+      }
+    },
+    {
+      "when": {
+        "down": "false"
+      },
+      "apply": {
+        "model": "terrachem:block/industrial_tank_cap_bottom"
+      }
     }
-  }
+  ]
 }

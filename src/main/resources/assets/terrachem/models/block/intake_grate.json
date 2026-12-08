@@ -1,7 +1,7 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "minecraft:block/cube_all",
+  "render_type": "minecraft:cutout",
   "textures": {
-    "side": "terrachem:block/intake_grate",
-    "end": "terrachem:block/intake_grate_top"
+    "all": "terrachem:block/intake_grate"
   }
 }
